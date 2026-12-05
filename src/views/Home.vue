@@ -1,12 +1,14 @@
 <template>
   <Navbar />
-  <Hero />
-  <About />
-  <Techstack />
-  <Experience />
-  <Projects />
-  <ProcessTimeline />
-  <ContactSection />
+  <main id="main-content" tabindex="-1">
+    <Hero />
+    <Projects />
+    <Experience />
+    <About />
+    <Techstack />
+    <ProcessTimeline />
+    <ContactSection />
+  </main>
   <Footer />
 </template>
 

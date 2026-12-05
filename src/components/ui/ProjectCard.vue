@@ -1,89 +1,54 @@
 <script setup>
-import { ExternalLink, LockKeyhole } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
+import ProjectPreview from './ProjectPreview.vue'
 
-const props = defineProps({
+defineProps({
   project: {
     type: Object,
-    required: true
-  }
+    required: true,
+  },
 })
 
-const emit = defineEmits(['click'])
-
-const handleClick = () => {
-    emit('click', props.project)
-}
-
-const handleLiveClick = (e) => {
-    e.stopPropagation()
-    if (props.project.liveUrl) {
-        window.open(props.project.liveUrl, '_blank', 'noopener,noreferrer')
-    }
-}
+defineEmits(['open'])
 </script>
 
 <template>
-  <div 
-    @click="handleClick"
-    class="group cursor-pointer flex flex-col h-full bg-white dark:bg-[#161B22] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 dark:hover:border-cyan-500/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] hover:-translate-y-1"
-  >
-    <!-- Image Header -->
-    <div class="relative h-48 w-full overflow-hidden bg-gray-900 dark:bg-[#0D1117] flex items-center justify-center">
-        <img 
-            v-if="project.image" 
-            :src="project.image" 
-            :alt="project.title"
-            class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-        />
-        <div v-else class="w-full h-full flex items-center justify-center text-gray-400 dark:text-gray-500">
-            <span class="text-sm">Image Placeholder</span>
-        </div>
-        
-        <!-- Featured Badge -->
-        <div v-if="project.featured" class="absolute top-4 right-4 bg-yellow-500/90 text-white dark:text-yellow-100 text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm shadow-sm">
-            Featured
-        </div>
+  <article class="relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-colors hover:border-cyan-600 focus-within:border-cyan-600 dark:border-gray-800 dark:bg-[#161B22] dark:hover:border-cyan-500 dark:focus-within:border-cyan-500">
+    <ProjectPreview :project="project" />
 
-        <!-- Live Badge -->
-        <div class="absolute bottom-3 left-3">
-            <button
-                v-if="project.isPublic && project.liveUrl"
-                @click="handleLiveClick"
-                class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-cyan-600/90 hover:bg-cyan-600 text-white backdrop-blur-sm shadow transition-all duration-200 hover:scale-105"
-            >
-                <ExternalLink class="w-3 h-3" />
-                Live
-            </button>
-            <span
-                v-else-if="project.isPublic === false"
-                class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-gray-700/90 text-gray-300 backdrop-blur-sm shadow"
-            >
-                <LockKeyhole class="w-3 h-3" />
-                Not Publicly Accessible
-            </span>
-        </div>
-    </div>
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <p class="mb-2 text-sm font-semibold text-cyan-700 dark:text-cyan-400">{{ project.role }}</p>
+      <h3 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          class="text-left after:absolute after:inset-0 after:z-10 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-cyan-500"
+          @click="$emit('open')"
+        >
+          {{ project.title }}
+        </button>
+      </h3>
+      <p class="mb-5 mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">{{ project.summary }}</p>
 
-    <!-- Content -->
-    <div class="p-6 flex flex-col flex-1">
-        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-            {{ project.title }}
-        </h3>
-        
-        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 flex-1 line-clamp-4">
-            {{ project.description }}
-        </p>
-        
-        <!-- Tech Stack Tags -->
-        <div class="flex flex-wrap gap-2 mt-auto">
-            <span 
-                v-for="(tag, index) in project.tags" 
-                :key="index"
-                class="text-xs font-medium px-2.5 py-1 rounded bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10"
-            >
-                {{ tag }}
-            </span>
-        </div>
+      <ul class="mt-auto flex flex-wrap gap-2" aria-label="Project tags">
+        <li v-for="tag in project.tags" :key="tag" class="rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-white/5 dark:text-gray-300">
+          {{ tag }}
+        </li>
+      </ul>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-4 text-sm font-semibold dark:border-white/10">
+        <span aria-hidden="true" class="text-cyan-700 dark:text-cyan-400">Project details</span>
+        <a
+          v-if="project.liveUrl"
+          :href="project.liveUrl"
+          :aria-label="`Visit site for ${project.title}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative z-20 ml-auto inline-flex items-center gap-1 text-gray-700 hover:text-cyan-700 hover:underline dark:text-gray-300 dark:hover:text-cyan-400"
+        >
+          Visit site <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
     </div>
-  </div>
+  </article>
 </template>

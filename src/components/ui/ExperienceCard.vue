@@ -29,7 +29,7 @@
         <!-- Meta -->
         <div class="flex gap-6 text-gray-500 dark:text-gray-400 text-sm mt-3">
             <span>📅 {{ year }}</span>
-            <span>📍 {{ location }}</span>
+            <span v-if="location">📍 {{ location }}</span>
         </div>
 
         <!-- Tech Stack -->

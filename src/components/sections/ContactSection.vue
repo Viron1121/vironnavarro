@@ -7,16 +7,19 @@ const contacts = [
 {
   label: "Email",
   value: "viron3210@gmail.com",
+  href: "mailto:viron3210@gmail.com",
   icon: Mail
 },
 {
   label: "LinkedIn",
-  value: "linkedin.com/in/viron-navarro-182704287",
+  value: "Viron Navarro",
+  href: "https://www.linkedin.com/in/viron-navarro-182704287/",
   icon: Linkedin
 },
 {
   label: "GitHub",
   value: "github.com/Viron1121",
+  href: "https://github.com/Viron1121",
   icon: Github
 }
 ]
@@ -69,7 +72,6 @@ const submitForm = async () => {
     submitStatus.value = null
 
     try {
-        // REPLACE WITH YOUR ACTUAL FORMSPREE ENDPOINT URL
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mpqywavj'
         
         const response = await fetch(FORMSPREE_ENDPOINT, {
@@ -110,16 +112,12 @@ const submitForm = async () => {
             <!-- LEFT SIDE -->
             <div>
 
-                <span class="text-cyan-600 dark:text-cyan-400 text-sm tracking-widest uppercase">
-                    Let's Build
-                </span>
-
-                <h2 class="mt-4 text-4xl md:text-5xl font-extrabold">
-                    Ready to Scale?
+                <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+                    Get in touch
                 </h2>
 
                 <p class="mt-6 text-gray-600 dark:text-gray-400 max-w-lg">
-                    Let's talk about your next project I'll make things happen
+                    Contact me about full-stack development and systems engineering roles, or send me a note about your project.
                 </p>
 
                 <div class="mt-10 space-y-6">
@@ -129,6 +127,7 @@ const submitForm = async () => {
                     :key="contact.label"
                     :label="contact.label"
                     :value="contact.value"
+                    :href="contact.href"
                     :icon="contact.icon"
                     />
 
@@ -142,16 +141,20 @@ const submitForm = async () => {
 
                 <div class="flex items-center gap-3 mb-6">
                     <MessageSquare class="text-cyan-600 dark:text-cyan-400"/>
-                    <h3 class="text-xl font-semibold">Quick Message</h3>
+                    <h3 class="text-xl font-semibold">Send a message</h3>
                 </div>
 
                 <form @submit.prevent="submitForm" class="space-y-6">
 
                     <!-- Name Field -->
                     <div>
-                        <label class="text-sm text-gray-600 dark:text-gray-400">Name</label>
+                        <label for="contact-name" class="text-sm text-gray-600 dark:text-gray-400">Name</label>
                         <input
                             v-model="form.name"
+                            id="contact-name"
+                            autocomplete="name"
+                            :aria-invalid="Boolean(errors.name)"
+                            :aria-describedby="errors.name ? 'contact-name-error' : undefined"
                             type="text"
                             placeholder="Your name"
                             :class="[
@@ -160,16 +163,20 @@ const submitForm = async () => {
                             ]"
                             @input="errors.name = null"
                         />
-                        <p v-if="errors.name" class="mt-1 text-sm text-red-500 flex items-center gap-1">
+                        <p v-if="errors.name" id="contact-name-error" role="alert" class="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
                             <AlertCircle class="w-4 h-4"/> {{ errors.name }}
                         </p>
                     </div>
 
                     <!-- Email Field -->
                     <div>
-                        <label class="text-sm text-gray-600 dark:text-gray-400">Email</label>
+                        <label for="contact-email" class="text-sm text-gray-600 dark:text-gray-400">Email</label>
                         <input
                             v-model="form.email"
+                            id="contact-email"
+                            autocomplete="email"
+                            :aria-invalid="Boolean(errors.email)"
+                            :aria-describedby="errors.email ? 'contact-email-error' : undefined"
                             type="email"
                             placeholder="your@email.com"
                             :class="[
@@ -178,7 +185,7 @@ const submitForm = async () => {
                             ]"
                             @input="errors.email = null"
                         />
-                        <p v-if="errors.email" class="mt-1 text-sm text-red-500 flex items-center gap-1">
+                        <p v-if="errors.email" id="contact-email-error" role="alert" class="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
                             <AlertCircle class="w-4 h-4"/> {{ errors.email }}
                         </p>
                     </div>
@@ -186,35 +193,38 @@ const submitForm = async () => {
                     <!-- Message Field -->
                     <div>
                         <div class="flex justify-between">
-                            <label class="text-sm text-gray-600 dark:text-gray-400">Project Details</label>
+                            <label for="contact-message" class="text-sm text-gray-600 dark:text-gray-400">Message</label>
                             <span class="text-xs text-gray-500" :class="{ 'text-red-500': form.message.length > 0 && form.message.length < 10 }">
                                 {{ form.message.length }} / 10 min
                             </span>
                         </div>
                         <textarea
                             v-model="form.message"
+                            id="contact-message"
+                            :aria-invalid="Boolean(errors.message)"
+                            :aria-describedby="errors.message ? 'contact-message-error' : undefined"
                             rows="4"
-                            placeholder="Tell me about your project... (min 10 characters)"
+                            placeholder="Tell me about the role or project"
                             :class="[
                                 'w-full mt-2 bg-gray-50 dark:bg-[#0B0E14] text-gray-900 dark:text-white border rounded-lg px-4 py-3 focus:outline-none transition-colors',
                                 errors.message ? 'border-red-500 focus:border-red-500' : 'border-gray-200 dark:border-gray-700 focus:border-cyan-500'
                             ]"
                             @input="errors.message = null"
                         ></textarea>
-                        <p v-if="errors.message" class="mt-1 text-sm text-red-500 flex items-center gap-1">
+                        <p v-if="errors.message" id="contact-message-error" role="alert" class="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
                             <AlertCircle class="w-4 h-4"/> {{ errors.message }}
                         </p>
                     </div>
 
                     <!-- Status Messages -->
-                    <div v-if="submitStatus === 'success'" class="p-4 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-600 dark:text-green-400 rounded-lg flex items-center gap-2">
+                    <div v-if="submitStatus === 'success'" role="status" class="p-4 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-600 dark:text-green-400 rounded-lg flex items-center gap-2">
                         <CheckCircle2 class="w-5 h-5"/>
                         Message sent successfully! I'll get back to you soon.
                     </div>
                     
-                    <div v-if="submitStatus === 'error'" class="p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 rounded-lg flex items-center gap-2">
+                    <div v-if="submitStatus === 'error'" role="alert" class="p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 rounded-lg flex items-center gap-2">
                         <AlertCircle class="w-5 h-5"/>
-                        Oops! Something went wrong. Make sure you set the Formspree ID.
+                        <span>Your message could not be sent. <a href="mailto:viron3210@gmail.com" class="underline">Email me directly</a>.</span>
                     </div>
 
                     <button
