@@ -1,5 +1,5 @@
 <script setup>
-import { CookingPot, Database, FlaskConical, ScanLine, Sparkles } from 'lucide-vue-next'
+import { Cookie, CookingPot, Database, FlaskConical, ScanLine, Sparkles } from 'lucide-vue-next'
 
 defineProps({
   project: {
@@ -28,6 +28,7 @@ defineProps({
 
     <div v-else-if="project.preview" class="emblem grid h-24 w-24 place-items-center rounded-full" aria-hidden="true">
       <Sparkles v-if="project.preview === 'skinstation'" class="h-10 w-10" :stroke-width="1.4" />
+      <Cookie v-else-if="project.preview === 'overdoughs-website'" class="h-10 w-10" :stroke-width="1.4" />
       <FlaskConical v-else class="h-10 w-10" :stroke-width="1.4" />
     </div>
 
@@ -44,6 +45,15 @@ defineProps({
 
 .overdoughs figure {
   max-width: 25rem;
+}
+
+.overdoughs-website {
+  --emblem-ink: #783d4a;
+  --emblem-ring: #8b465548;
+  --emblem-fill: #fff4efcc;
+  background:
+    radial-gradient(ellipse at 18% 0%, #fbe8d9 0%, transparent 55%),
+    linear-gradient(135deg, #f4dbdc, #cb899b);
 }
 
 .skinstation {

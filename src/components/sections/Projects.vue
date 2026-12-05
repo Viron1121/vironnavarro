@@ -22,6 +22,19 @@ const projects = [
     tags: ['Android', 'Python', 'ERPNext', 'Frappe'],
   },
   {
+    id: 'overdoughs-website',
+    title: 'Overdoughs.ph',
+    role: 'Shopify storefront maintenance',
+    summary: 'I help maintain Overdoughs’ online storefront, where customers can browse baked goods and coffee and place orders.',
+    details: [
+      'Customers can build assorted crinkle boxes and find nearby cafés through the store directory.',
+    ],
+    preview: 'overdoughs-website',
+    category: 'Websites',
+    tags: ['Shopify', 'E-commerce'],
+    liveUrl: 'https://overdoughs.ph/',
+  },
+  {
     id: 'skinstation',
     title: 'SkinStation.ph',
     role: 'Website maintenance',
